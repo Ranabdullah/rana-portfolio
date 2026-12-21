@@ -22,7 +22,7 @@
       text('#page-about h1 em',profile.firstName);text('.footer-name',name);text('.footer-sub',profile.location);
       const stats=document.querySelectorAll('.about-stat-num');[data.novels?.length,data.tech?.length,data.clients?.length].forEach((n,i)=>{if(stats[i]&&n!==undefined)stats[i].textContent=n;});
       document.querySelectorAll('.footer-links').forEach(links=>{
-        for(const [key,match] of [['linkedin','linkedin'],['instagram','instagram'],['shop','blendermarket'],['email','mailto:']]){
+        for(const [key,match] of [['linkedin','linkedin'],['instagram','instagram'],['shop','superhive'],['email','mailto:']]){
           const a=[...links.querySelectorAll('a')].find(a=>a.getAttribute('href')?.includes(match));if(!a)continue;
           const url=key==='email'?(profile.email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)?'mailto:'+profile.email:''):safeURL(profile[key]);
           a.hidden=!url;if(url)a.href=url;
@@ -42,7 +42,7 @@
     }
   };
 })();
-/* Ranova polish: nav tabs, footer buttons, white-area fix, ranova3d socials */
+(()=>{/* Ranova polish: nav tabs, footer buttons, white-area fix, ranova3d socials */
 (() => {
   const css = 'body{background:#0a0f1e!important}footer,.footer,.site-footer{background:#0a0f1e!important;color:#e8ecf5!important}.footer-links{display:flex!important;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;padding:24px 16px}.footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1px solid rgba(255,255,255,.4);border-radius:999px;color:#fff!important;text-decoration:none!important}.footer-links a:hover,.footer-links a:focus-visible{background:#fff;color:#0a0f1e!important}';
   const style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
@@ -66,7 +66,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', polish); else polish();
   setTimeout(polish, 1500);
 })();
-/* Superhive deals row (top), all product links (bottom), card alignment */
+(()=>{/* Superhive deals row (top), all product links (bottom), card alignment */
 (() => {
   const store='https://superhivemarket.com/creators/ranabdullah1';
   const deals=[['Winter Sale — 25% off',store],['Complete Ranova Toolkit bundle — $89.99','https://superhivemarket.com/bundles/complete-ranova-toolkit'],['Creator Workflow bundle — $36.99','https://superhivemarket.com/bundles/ranova-creator-workflow-bundle'],['Blender Optimization & Unity Export bundle — $28.99','https://superhivemarket.com/bundles/blender-optimization--unity-export-bundle'],['Christmas coupon — extra 10% off',store],['Superhive store',store]];
