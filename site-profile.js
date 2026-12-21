@@ -42,3 +42,27 @@
     }
   };
 })();
+/* Ranova polish: nav tabs, footer buttons, white-area fix, ranova3d socials */
+(() => {
+  const css = 'body{background:#0a0f1e!important}footer,.footer,.site-footer{background:#0a0f1e!important;color:#e8ecf5!important}.footer-links{display:flex!important;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;padding:24px 16px}.footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1px solid rgba(255,255,255,.4);border-radius:999px;color:#fff!important;text-decoration:none!important}.footer-links a:hover,.footer-links a:focus-visible{background:#fff;color:#0a0f1e!important}';
+  const style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
+  const tabs = [['Discuss a project','/contact'],['Selected work','/case-studies'],['Tool guides','/tools']];
+  const socials = [['youtube.com','https://www.youtube.com/@ranova3d'],['artstation.com','https://www.artstation.com/ranova3d'],['instagram.com','https://www.instagram.com/ranova3d'],['x.com','https://x.com/ranova3d'],['twitter.com','https://x.com/ranova3d']];
+  function polish(){
+    document.querySelectorAll('a[href]').forEach(a=>{
+      const href = a.getAttribute('href') || '';
+      for (const [match,url] of socials) if (href.includes(match)) a.href = url;
+      if (/blendermarket|superhivemarket\.com\/?$/.test(href)) { a.href='https://superhivemarket.com/creators/ranabdullah1'; if (/blender market/i.test(a.textContent)) a.textContent='Superhive store'; }
+    });
+    const nav = document.querySelector('nav'); if (!nav) return;
+    const sample = nav.querySelector('a[href]');
+    for (const [label,href] of tabs) {
+      if (nav.querySelector('a[href="'+href+'"]')) continue;
+      const a = document.createElement('a'); a.href=href; a.textContent=label;
+      if (sample) a.className = sample.className;
+      a.setAttribute('data-ranova-tab',''); nav.appendChild(a);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', polish); else polish();
+  setTimeout(polish, 1500);
+})();
